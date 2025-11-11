@@ -77,7 +77,7 @@
    ```
 3. Test connectivity from the app container:
    ```bash
-   docker exec -it jays-shop-app sh
+   docker exec -it belles-saloon-app sh
    curl -v https://your-project.supabase.co
    ```
 
@@ -112,7 +112,7 @@
 1. Check volume mount permissions in `docker-compose.yml`
 2. Verify file ownership in the container:
    ```bash
-   docker exec -it jays-shop-app ls -la
+   docker exec -it belles-saloon-app ls -la
    ```
 3. Adjust user permissions in Dockerfile if needed
 
@@ -130,7 +130,7 @@
    ```
 2. Test health endpoint manually:
    ```bash
-   docker exec -it jays-shop-app curl -f http://localhost:3000/api/health
+   docker exec -it belles-saloon-app curl -f http://localhost:3000/api/health
    ```
 3. Verify the health check endpoint exists and functions
 
@@ -157,29 +157,29 @@ docker-compose --env-file .env.docker up --build --no-cache
 ### Container Access
 ```bash
 # Access container shell
-docker exec -it jays-shop-app sh
+docker exec -it belles-saloon-app sh
 
 # View environment variables
-docker exec -it jays-shop-app printenv
+docker exec -it belles-saloon-app printenv
 
 # Check running processes
-docker exec -it jays-shop-app ps aux
+docker exec -it belles-saloon-app ps aux
 
 # View disk usage
-docker exec -it jays-shop-app df -h
+docker exec -it belles-saloon-app df -h
 ```
 
 ### Network Diagnostics
 ```bash
 # Test network connectivity
-docker exec -it jays-shop-app ping google.com
+docker exec -it belles-saloon-app ping google.com
 
 # Test Supabase connectivity
-docker exec -it jays-shop-app curl -v https://your-project.supabase.co
+docker exec -it belles-saloon-app curl -v https://your-project.supabase.co
 
 # View network configuration
 docker network ls
-docker network inspect jays-shop-network
+docker network inspect belles-saloon-network
 ```
 
 ## Vercel vs Docker Differences
@@ -242,7 +242,7 @@ docker network inspect jays-shop-network
 - Keep base images updated
 - Scan images for vulnerabilities:
   ```bash
-  docker scan jays-shop-app
+  docker scan belles-saloon-app
   ```
 
 ## Advanced Debugging
@@ -257,7 +257,7 @@ NODE_OPTIONS=--inspect=0.0.0.0:9229
 ### Profiling
 Use Node.js profiling tools:
 ```bash
-docker exec -it jays-shop-app node --prof-process isolate-0xnnnnnnnnnnnn-v8.log
+docker exec -it belles-saloon-app node --prof-process isolate-0xnnnnnnnnnnnn-v8.log
 ```
 
 ### Monitoring
@@ -274,7 +274,7 @@ Implement application monitoring with tools like:
 docker-compose down
 
 # Remove images
-docker rmi jays-shop-app
+docker rmi belles-saloon-app
 
 # Rebuild from scratch
 docker-compose --env-file .env.docker up --build

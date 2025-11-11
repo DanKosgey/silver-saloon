@@ -48,7 +48,7 @@ Booking Details:
 We look forward to seeing you soon!
 
 Best regards,
-Salon Belle Team
+Belles Saloon Team
     `;
     
     const html = `
@@ -69,7 +69,7 @@ Salon Belle Team
         <p>We look forward to seeing you soon!</p>
         
         <p>Best regards,<br/>
-        <strong>Salon Belle Team</strong></p>
+        <strong>Belles Saloon Team</strong></p>
       </div>
     `;
     
@@ -99,7 +99,7 @@ Booking Details:
 If you have any questions, please contact us.
 
 Best regards,
-Salon Belle Team
+Belles Saloon Team
     `;
     
     const html = `
@@ -121,7 +121,7 @@ Salon Belle Team
         <p>If you have any questions, please contact us.</p>
         
         <p>Best regards,<br/>
-        <strong>Salon Belle Team</strong></p>
+        <strong>Belles Saloon Team</strong></p>
       </div>
     `;
     
@@ -152,7 +152,7 @@ Please arrive 10 minutes early to complete any necessary paperwork.
 We look forward to seeing you!
 
 Best regards,
-Salon Belle Team
+Belles Saloon Team
     `;
     
     const html = `
@@ -177,7 +177,7 @@ Salon Belle Team
         <p>We look forward to seeing you!</p>
         
         <p>Best regards,<br/>
-        <strong>Salon Belle Team</strong></p>
+        <strong>Belles Saloon Team</strong></p>
       </div>
     `;
     

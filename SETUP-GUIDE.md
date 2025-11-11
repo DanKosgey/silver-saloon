@@ -93,7 +93,7 @@ Once running, access the application at:
 
 ### Networks
 
-- **jays-shop-network**: Bridge network for service communication
+- **belles-saloon-network**: Bridge network for service communication
 
 ## Development Workflow
 
@@ -106,7 +106,7 @@ The Docker setup includes volume mounts for development:
 ### Debugging
 Access the container shell:
 ```bash
-docker exec -it jays-shop-app sh
+docker exec -it belles-saloon-app sh
 ```
 
 View logs:
@@ -154,10 +154,10 @@ docker-compose logs -f app
 docker-compose logs -f app
 
 # Access container shell
-docker exec -it jays-shop-app sh
+docker exec -it belles-saloon-app sh
 
 # Inspect environment variables
-docker exec -it jays-shop-app printenv
+docker exec -it belles-saloon-app printenv
 
 # Check running containers
 docker-compose ps

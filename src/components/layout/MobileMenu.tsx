@@ -74,7 +74,7 @@ const MobileMenu = () => {
           <div className="border-b p-4">
             <Link href="/" className="flex items-center gap-2" onClick={closeMenu}>
               <Smartphone className="h-6 w-6 text-primary" />
-              <span className="text-xl font-bold">Salon Belle</span>
+              <span className="text-xl font-bold">Belles Saloon</span>
             </Link>
           </div>
           <nav className="flex-1 overflow-y-auto p-4">

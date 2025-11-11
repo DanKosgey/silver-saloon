@@ -50,7 +50,7 @@ export function HeroSection() {
         console.error('HeroSection: Error loading business config:', error);
         // Use default values if config fails to load
         setBusinessConfig({
-          businessName: "Salon Belle",
+          businessName: "Belles Saloon",
           businessDescription: "Transform your look with our premium salon services and quality hair products."
         });
       }
@@ -87,7 +87,7 @@ export function HeroSection() {
 
   // Use default values if config hasn't loaded yet
   const config = businessConfig || {
-    businessName: "Salon Belle",
+    businessName: "Belles Saloon",
     businessDescription: "Transform your look with our premium salon services and quality hair products."
   };
 
@@ -195,7 +195,7 @@ export function HeroSection() {
           >
             <span className="relative inline-block">
               <span className="relative z-10 bg-clip-text text-transparent bg-gradient-to-r from-white via-pink-100 to-white">
-                Salon {" "}
+                Belles {" "}
               </span>
               <motion.span
                 className="absolute inset-0 bg-gradient-to-r from-pink-300/40 to-purple-300/40 blur-xl"
@@ -223,7 +223,7 @@ export function HeroSection() {
                 }}
                 style={{ backgroundSize: "200% 200%" }}
               >
-                Belle
+                Saloon
               </motion.span>
               <motion.span
                 className="absolute inset-0 bg-gradient-to-r from-pink-300/50 to-purple-300/50 blur-lg"

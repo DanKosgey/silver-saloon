@@ -54,7 +54,7 @@ export const Footer = () => {
           <div>
             <div className="flex items-center gap-2 mb-4">
               <Smartphone className="h-6 w-6 text-primary" />
-              <span className="text-xl font-bold">{businessConfig?.businessName || "Salon Belle"}</span>
+              <span className="text-xl font-bold">{businessConfig?.businessName || "Belles Saloon"}</span>
             </div>
             <p className="text-sm text-muted-foreground mb-4">
               {businessConfig?.businessDescription || "Transform your look with our premium salon services and quality hair products."}
@@ -109,7 +109,7 @@ export const Footer = () => {
         </div>
 
         <div className="border-t border-border mt-8 pt-8 text-center">
-          <p>&copy; {businessConfig?.copyrightText || "2024 Salon Belle. All rights reserved."}</p>
+          <p>&copy; {businessConfig?.copyrightText || "2024 Belles Saloon. All rights reserved."}</p>
         </div>
       </div>
     </footer>

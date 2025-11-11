@@ -59,7 +59,7 @@ export const Navbar = () => {
               >
                 <Smartphone className="h-6 w-6 text-primary" />
               </motion.div>
-              <span className="text-xl font-bold">Salon Belle</span>
+              <span className="text-xl font-bold">Belles Saloon</span>
             </Link>
           </div>
 

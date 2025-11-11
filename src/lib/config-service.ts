@@ -15,13 +15,13 @@ export interface BusinessConfig {
 
 // Default configuration values
 const DEFAULT_CONFIG: BusinessConfig = {
-  businessName: "Salon Belle",
-  businessEmail: "info@salonbelle.com",
+  businessName: "Belles Saloon",
+  businessEmail: "info@bellessaloon.com",
   businessPhone: "(555) 123-4567",
   businessAddress: "123 Beauty Street, Salon City",
-  businessWebsite: "https://salonbelle.com",
+  businessWebsite: "https://bellessaloon.com",
   businessDescription: "Transform your look with our premium salon services and quality hair products.",
-  copyrightText: "2024 Salon Belle. All rights reserved.",
+  copyrightText: "2024 Belles Saloon. All rights reserved.",
   primaryColor: "#3b82f6",
   secondaryColor: "#8b5cf6"
 }
