@@ -59,16 +59,16 @@ export const Navbar = () => {
               >
                 <Smartphone className="h-6 w-6 text-primary" />
               </motion.div>
-              <span className="text-xl font-bold">Jay's Shop</span>
+              <span className="text-xl font-bold">Salon Belle</span>
             </Link>
           </div>
 
           <div className="hidden md:flex items-center space-x-6">
             {[
               { name: "Home", href: "/" },
-              { name: "Shop Products", href: "/products" },
-              { name: "Marketplace", href: "/marketplace" },
-              { name: "Track Repair", href: "/track" },
+              { name: "Hair Products", href: "/products" },
+              { name: "Accessories", href: "/marketplace" },
+              { name: "Book Session", href: "/track" },
             ].map((item: any) => (
               <Link 
                 key={item.href} 

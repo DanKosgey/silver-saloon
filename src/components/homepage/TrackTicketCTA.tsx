@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { FileSearch, Zap } from "lucide-react";
+import { FileSearch, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useFeatureToggle } from "@/hooks/use-feature-toggle";
 
@@ -83,16 +83,16 @@ export function TrackTicketCTA() {
 
   return (
     <section className="py-20 relative overflow-hidden">
-      {/* Enhanced animated background */}
+      {/* Enhanced animated background with salon theme */}
       <div className="absolute inset-0 overflow-hidden">
-        {/* Gradient background with more transparency */}
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/70 to-primary/50" />
+        {/* Gradient background with salon colors */}
+        <div className="absolute inset-0 bg-gradient-to-r from-pink-500 to-rose-500" />
         
         {/* Animated particles */}
         {PARTICLES.map((particle, i) => (
           <motion.div
             key={i}
-            className="absolute rounded-full bg-white/20"
+            className="absolute rounded-full bg-white/30"
             style={{
               top: particle.top,
               left: particle.left,
@@ -104,6 +104,7 @@ export function TrackTicketCTA() {
               x: [0, i % 2 === 0 ? 30 : -30, 0],
               scale: [1, i % 3 === 0 ? 1.5 : 0.6, 1],
               opacity: [0.2, 0.5, 0.2],
+              rotate: [0, 360],
             }}
             transition={{
               duration: 10 + i,
@@ -117,7 +118,7 @@ export function TrackTicketCTA() {
         {BEAMS.map((beam, i) => (
           <motion.div
             key={i}
-            className="absolute top-0 h-0.5 bg-gradient-to-r from-transparent via-white/40 to-transparent"
+            className="absolute top-0 h-0.5 bg-gradient-to-r from-transparent via-white/50 to-transparent"
             style={{
               top: beam.top,
               left: beam.left,
@@ -141,7 +142,7 @@ export function TrackTicketCTA() {
         {CIRCLES.map((circle, i) => (
           <motion.div
             key={i}
-            className="absolute rounded-full border-2 border-white/30"
+            className="absolute rounded-full border-2 border-white/40"
             style={{
               top: circle.top,
               left: circle.left,
@@ -168,9 +169,9 @@ export function TrackTicketCTA() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <div className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-white/10 rounded-full mb-6">
-            <Zap className="h-4 w-4 text-white" />
-            <span className="text-sm font-medium text-white">Real-time Tracking</span>
+          <div className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-white/20 rounded-full mb-6 backdrop-blur-sm">
+            <Sparkles className="h-4 w-4 text-white" />
+            <span className="text-sm font-medium text-white">Real-time Booking</span>
           </div>
         </motion.div>
         
@@ -181,7 +182,7 @@ export function TrackTicketCTA() {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          Check Your Repair Status
+          Book Your Salon Service
         </motion.h2>
         
         <motion.div
@@ -191,7 +192,7 @@ export function TrackTicketCTA() {
           transition={{ duration: 0.5, delay: 0.2 }}
         >
           <p className="text-xl mb-10 opacity-90 max-w-2xl mx-auto text-white/90">
-            Enter your ticket number to see real-time updates on your repair with our advanced tracking system
+            Schedule your appointment with our expert stylists today
           </p>
         </motion.div>
         
@@ -210,9 +211,9 @@ export function TrackTicketCTA() {
             transition={{ type: "spring", stiffness: 300, damping: 20 }}
           >
             <Link href="/track">
-              <Button size="lg" variant="secondary" className="group bg-white text-primary hover:bg-white/90 text-lg px-8 py-6">
+              <Button size="lg" variant="secondary" className="group bg-white text-pink-600 hover:bg-white/90 text-lg px-8 py-6">
                 <FileSearch className="mr-2 h-5 w-5" />
-                Track Now
+                Book Service
                 <motion.span 
                   className="ml-2 inline-block"
                   animate={{ 

@@ -54,10 +54,10 @@ export const Footer = () => {
           <div>
             <div className="flex items-center gap-2 mb-4">
               <Smartphone className="h-6 w-6 text-primary" />
-              <span className="text-xl font-bold">{businessConfig?.businessName || "Jay's Shop"}</span>
+              <span className="text-xl font-bold">{businessConfig?.businessName || "Salon Belle"}</span>
             </div>
             <p className="text-sm text-muted-foreground mb-4">
-              {businessConfig?.businessDescription || "Professional phone repair services and quality products."}
+              {businessConfig?.businessDescription || "Transform your look with our premium salon services and quality hair products."}
             </p>
             <div className="flex gap-4">
               <a href="#" className="text-muted-foreground hover:text-foreground">
@@ -75,9 +75,9 @@ export const Footer = () => {
           <div>
             <h3 className="font-semibold mb-3">Services</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><Link href="/track" className="hover:text-primary">Track Repair</Link></li>
-              <li><Link href="/products" className="hover:text-primary">Shop Products</Link></li>
-              <li><Link href="/marketplace" className="hover:text-primary">Marketplace</Link></li>
+              <li><Link href="/track" className="hover:text-primary">Book Appointment</Link></li>
+              <li><Link href="/products" className="hover:text-primary">Hair Products</Link></li>
+              <li><Link href="/marketplace" className="hover:text-primary">Salon Accessories</Link></li>
             </ul>
           </div>
 
@@ -109,7 +109,7 @@ export const Footer = () => {
         </div>
 
         <div className="border-t border-border mt-8 pt-8 text-center">
-          <p>&copy; {businessConfig?.copyrightText || "2024 Jay's Shop. All rights reserved."}</p>
+          <p>&copy; {businessConfig?.copyrightText || "2024 Salon Belle. All rights reserved."}</p>
         </div>
       </div>
     </footer>

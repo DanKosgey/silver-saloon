@@ -5,82 +5,85 @@
 @layer base {
   :root {
     --background: 0 0% 98%; /* Brighter background */
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 99%; /* Brighter card background */
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 99%; /* Brighter popover background */
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 195 100% 60%; /* Brighter primary color */
+    --foreground: 0 100% 20%; /* Maroon text */
+    --card: 0 0% 99%; /* Crisp white card background */
+    --card-foreground: 0 100% 20%;
+    --popover: 0 0% 99%; /* Crisp white popover background */
+    --popover-foreground: 0 100% 20%;
+    --primary: 350 80% 65%; /* Brighter pink primary for salon */
     --primary-foreground: 0 0% 100%;
-    --secondary: 210 40% 95%; /* Brighter secondary color */
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 95%; /* Brighter muted background */
-    --muted-foreground: 215.4 16.3% 45%; /* Brighter muted text */
-    --accent: 210 40% 95%; /* Brighter accent background */
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 55%; /* Brighter destructive color */
+    --secondary: 350 60% 90%; /* Light pink secondary */
+    --secondary-foreground: 0 100% 20%;
+    --muted: 350 60% 95%; /* Very light pink muted */
+    --muted-foreground: 350 40% 40%;
+    --accent: 350 70% 85%; /* Soft pink accent */
+    --accent-foreground: 0 100% 20%;
+    --destructive: 0 84.2% 60%; /* Brighter destructive color */
     --destructive-foreground: 0 0% 98%;
-    --border: 214.3 31.8% 90%; /* Brighter border */
-    --input: 214.3 31.8% 90%; /* Brighter input border */
-    --ring: 195 100% 60%; /* Brighter ring color */
-    --radius: 0.5rem;
+    --border: 350 60% 90%; /* Light pink border */
+    --input: 350 60% 90%; /* Light pink input */
+    --ring: 350 80% 65%; /* Pink ring */
+    --radius: 0.75rem;
     
-    /* Status Colors */
-    --status-received: 195 100% 55%; /* Darker light blue */
-    --status-diagnosing: 271 91% 55%; /* Darker diagnosing color */
-    --status-awaiting: 38 92% 45%; /* Darker awaiting color */
-    --status-repairing: 48 96% 48%; /* Darker repairing color */
-    --status-quality: 239 84% 60%; /* Darker quality color */
-    --status-ready: 142 76% 32%; /* Darker ready color */
-    --status-completed: 215 16% 42%; /* Darker completed color */
-    --status-cancelled: 0 84% 55%; /* Darker cancelled color */
+    /* Status Colors for Salon Services */
+    --status-received: 350 80% 65%; /* Pink - Booking received */
+    --status-diagnosing: 350 60% 75%; /* Light pink - Consultation */
+    --status-awaiting: 350 60% 80%; /* Soft pink - Awaiting appointment */
+    --status-repairing: 350 70% 70%; /* Pink - In progress */
+    --status-quality: 350 75% 60%; /* Darker pink - Quality check */
+    --status-ready: 350 80% 55%; /* Pink - Ready for pickup */
+    --status-completed: 120 60% 50%; /* Green - Completed */
+    --status-cancelled: 0 84.2% 60%; /* Red - Cancelled */
     
     /* Priority Colors */
-    --priority-low: 215 16% 42%; /* Darker low priority */
-    --priority-normal: 195 100% 55%; /* Darker normal priority */
-    --priority-high: 38 92% 45%; /* Darker high priority */
-    --priority-urgent: 0 84% 55%; /* Darker urgent priority */
+    --priority-low: 350 60% 70%; /* Light pink - Low priority */
+    --priority-normal: 350 80% 65%; /* Pink - Normal priority */
+    --priority-high: 350 75% 60%; /* Darker pink - High priority */
+    --priority-urgent: 0 84.2% 60%; /* Red - Urgent priority */
     
     /* Success/Warning/Error */
-    --success: 142 76% 32%; /* Darker success color */
+    --success: 120 60% 50%; /* Green for success */
     --success-foreground: 0 0% 100%;
-    --warning: 48 96% 48%; /* Darker warning color */
-    --warning-foreground: 222.2 84% 4.9%;
-    --error: 0 84% 55%; /* Darker error color */
+    --warning: 45 80% 60%; /* Gold for warnings */
+    --warning-foreground: 0 100% 20%;
+    --error: 0 84.2% 60%; /* Red for errors */
     --error-foreground: 0 0% 100%;
     
     /* Custom color variables for appearance settings */
-    --custom-primary: 195 100% 55%;
-    --custom-secondary: 210 40% 90%;
+    --custom-primary: 350 80% 65%;
+    --custom-secondary: 350 60% 90%;
     
     /* Font definitions */
-    --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+    --font-sans: var(--font-inter), 'Playfair Display', 'Cormorant Garamond', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
   }
 
   .dark {
-    --background: 222.2 84% 6%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 6%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 6%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 195 100% 60%; /* Brighter primary color */
+    --background: 350 20% 10%; /* Deep pink background */
+    --foreground: 350 20% 90%; /* Light pink text */
+    --card: 350 20% 12%; /* Darker pink card */
+    --card-foreground: 350 20% 90%;
+    --popover: 350 20% 12%; /* Darker pink popover */
+    --popover-foreground: 350 20% 90%;
+    --primary: 350 80% 65%; /* Pink for primary actions */
     --primary-foreground: 0 0% 100%;
-    --secondary: 217.2 32.6% 20%; /* Brighter secondary color */
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 20%; /* Brighter muted background */
-    --muted-foreground: 215 20.2% 65%; /* Brighter muted text */
-    --accent: 217.2 32.6% 20%; /* Brighter accent background */
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30%; /* Brighter destructive color */
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 20%; /* Brighter border */
-    --input: 217.2 32.6% 20%; /* Brighter input border */
-    --ring: 195 100% 60%; /* Brighter ring color */
+    --secondary: 350 20% 20%; /* Medium pink secondary */
+    --secondary-foreground: 350 20% 90%;
+    --muted: 350 20% 18%; /* Slightly lighter muted */
+    --muted-foreground: 350 20% 70%;
+    --accent: 350 80% 65%; /* Pink accent */
+    --accent-foreground: 350 20% 90%;
+    --destructive: 0 84.2% 60%; /* Red for destructive actions */
+    --destructive-foreground: 0 0% 98%;
+    --border: 350 20% 20%; /* Medium pink border */
+    --input: 350 20% 20%; /* Medium pink input */
+    --ring: 350 80% 65%; /* Pink ring */
     
     /* Custom color variables for appearance settings */
-    --custom-primary: 195 100% 60%;
-    --custom-secondary: 217.2 32.6% 20%;
+    --custom-primary: 350 80% 65%;
+    --custom-secondary: 350 20% 20%;
+    
+    /* Font definitions */
+    --font-sans: var(--font-inter), 'Playfair Display', 'Cormorant Garamond', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
   }
 }
 
@@ -194,7 +197,7 @@
 }
 
 .featured-product-shimmer {
-  background: linear-gradient(to right, rgba(195, 100%, 55%, 0.1) 0%, rgba(195, 100%, 55%, 0.2) 50%, rgba(195, 100%, 55%, 0.1) 100%);
+  background: linear-gradient(to right, hsla(350, 80%, 65%, 0.1) 0%, hsla(350, 80%, 65%, 0.2) 50%, hsla(350, 80%, 65%, 0.1) 100%);
   background-size: 1000px 100%;
   animation: shimmer 2s infinite linear;
 }
@@ -233,108 +236,59 @@
   animation: pulseHot 2s infinite;
 }
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
-@layer base {
-  :root {
-    --background: 0 0% 98%; /* Brighter background */
-    --foreground: 222.2 84% 4.9%;
-
-    --card: 0 0% 99%; /* Brighter card background */
-    --card-foreground: 222.2 84% 4.9%;
-
-    --popover: 0 0% 99%; /* Brighter popover background */
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 195 100% 60%; /* Brighter primary color */
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 210 40% 95%; /* Brighter secondary color */
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 95%; /* Brighter muted background */
-    --muted-foreground: 215.4 16.3% 45%; /* Brighter muted text */
-
-    --accent: 210 40% 95%; /* Brighter accent background */
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 55%; /* Brighter destructive color */
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 90%; /* Brighter border */
-    --input: 214.3 31.8% 90%; /* Brighter input border */
-    --ring: 195 100% 60%; /* Brighter ring color */
-
-    --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 98%; /* Brighter sidebar background */
-
-    --sidebar-foreground: 240 5.3% 25%; /* Brighter sidebar text */
-
-    --sidebar-primary: 240 5.9% 20%; /* Brighter sidebar primary */
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95%; /* Brighter sidebar accent */
-
-    --sidebar-accent-foreground: 240 5.9% 20%;
-
-    --sidebar-border: 220 13% 90%; /* Brighter sidebar border */
-
-    --sidebar-ring: 195 100% 60%; /* Brighter sidebar ring */
-    
-    /* Font definitions */
-    --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+/* Salon-themed flowing hair animation */
+@keyframes flow {
+  0% {
+    transform: rotate(-3deg);
   }
-
-  .dark {
-    --background: 222.2 84% 6%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 6%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 6%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 195 100% 60%; /* Brighter primary color */
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 217.2 32.6% 20%; /* Brighter secondary color */
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 20%; /* Brighter muted background */
-    --muted-foreground: 215 20.2% 65%; /* Brighter muted text */
-
-    --accent: 217.2 32.6% 20%; /* Brighter accent background */
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30%; /* Brighter destructive color */
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 20%; /* Brighter border */
-    --input: 217.2 32.6% 20%; /* Brighter input border */
-    --ring: 195 100% 60%; /* Brighter ring color */
-    --sidebar-background: 240 5.9% 15%;
-    --sidebar-foreground: 240 4.8% 95%;
-    --sidebar-primary: 224.3 76.3% 45%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 17%;
-    --sidebar-accent-foreground: 240 4.8% 95%;
-    --sidebar-border: 240 3.7% 17%;
-    --sidebar-ring: 195 100% 60%; /* Brighter sidebar ring */
+  50% {
+    transform: rotate(3deg);
+  }
+  100% {
+    transform: rotate(-3deg);
   }
 }
 
-@layer base {
-  * {
-    @apply border-border;
-  }
+.hair-flow {
+  animation: flow 3s ease-in-out infinite;
+}
 
-  body {
-    @apply bg-background text-foreground;
-    font-family: var(--font-sans);
+/* Gentle sparkle animation */
+@keyframes sparkle {
+  0% {
+    opacity: 0.3;
+    transform: scale(1);
   }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+}
+
+.sparkle-animation {
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+/* Soft pulse animation for salon elements */
+@keyframes softPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+}
+
+.soft-pulse {
+  animation: softPulse 3s ease-in-out infinite;
 }

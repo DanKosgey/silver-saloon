@@ -1,6 +1,6 @@
 "use client"
 
-import { LayoutDashboard, Wrench, Package, Users, Settings, Menu, Recycle, BarChart3, TestTube } from "lucide-react";
+import { LayoutDashboard, Wrench, Package, Users, Settings, Menu, Recycle, BarChart3, TestTube, Calendar, Scissors, User } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
@@ -10,7 +10,9 @@ import { useState } from "react";
 const menuItems = [
   { title: "Dashboard", icon: LayoutDashboard, path: "/admin" },
   { title: "Analytics", icon: BarChart3, path: "/admin/analytics" },
-  { title: "Tickets", icon: Wrench, path: "/admin/tickets" },
+  { title: "Bookings", icon: Calendar, path: "/admin/bookings" },
+  { title: "Services", icon: Scissors, path: "/admin/services" },
+  { title: "Stylists", icon: User, path: "/admin/stylists" },
   { title: "Products", icon: Package, path: "/admin/products" },
   { title: "Second-Hand Products", icon: Recycle, path: "/admin/secondhand-products" },
   { title: "Settings", icon: Settings, path: "/admin/settings" },
@@ -26,7 +28,7 @@ const SidebarContent = ({ onItemClick }: { onItemClick?: () => void }) => {
         <h2 className="text-2xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
           Admin Portal
         </h2>
-        <p className="text-sm text-muted-foreground mt-1">Jay's Shop Manager</p>
+        <p className="text-sm text-muted-foreground mt-1">Salon Belle Manager</p>
       </div>
 
       <nav className="flex-1 p-4 space-y-2">

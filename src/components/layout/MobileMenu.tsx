@@ -52,9 +52,9 @@ const MobileMenu = () => {
 
   const menuItems = [
     { name: "Home", href: "/", icon: Home },
-    { name: "Shop Products", href: "/products", icon: ShoppingCart },
-    { name: "Marketplace", href: "/marketplace", icon: Recycle },
-    { name: "Track Repair", href: "/track", icon: FileSearch },
+    { name: "Hair Products", href: "/products", icon: ShoppingCart },
+    { name: "Accessories", href: "/marketplace", icon: Recycle },
+    { name: "Book Session", href: "/track", icon: FileSearch },
   ];
 
   const closeMenu = () => setIsOpen(false);
@@ -74,7 +74,7 @@ const MobileMenu = () => {
           <div className="border-b p-4">
             <Link href="/" className="flex items-center gap-2" onClick={closeMenu}>
               <Smartphone className="h-6 w-6 text-primary" />
-              <span className="text-xl font-bold">Jay's Shop</span>
+              <span className="text-xl font-bold">Salon Belle</span>
             </Link>
           </div>
           <nav className="flex-1 overflow-y-auto p-4">

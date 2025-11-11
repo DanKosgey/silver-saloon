@@ -1,6 +1,6 @@
 "use client";
 
-import { Clock, Star, Award, Zap, Headphones } from "lucide-react";
+import { Clock, Star, Award, Zap, Heart, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
@@ -19,11 +19,11 @@ const BACKGROUND_SHAPES = [
 ];
 
 const whyChooseUs = [
-  { icon: Clock, title: "Fast Turnaround", description: "Most repairs completed within 24-48 hours" },
-  { icon: Star, title: "Expert Technicians", description: "Certified professionals with years of experience" },
-  { icon: Award, title: "Quality Certified", description: "Industry recognized repair standards" },
-  { icon: Zap, title: "Express Service", description: "Priority handling for urgent repairs" },
-  { icon: Headphones, title: "24/7 Support", description: "Round-the-clock customer assistance" }
+  { icon: Clock, title: "Fast Turnaround", description: "Most services completed within your scheduled time" },
+  { icon: Star, title: "Expert Stylists", description: "Certified professionals with years of experience" },
+  { icon: Award, title: "Quality Guarantee", description: "All services backed by our satisfaction guarantee" },
+  { icon: Zap, title: "Express Service", description: "Priority booking for urgent beauty needs" },
+  { icon: Heart, title: "Personalized Care", description: "Tailored services to match your unique style" }
 ];
 
 export function WhyChooseUsSection() {
@@ -50,15 +50,15 @@ export function WhyChooseUsSection() {
 
   return (
     <section className="py-20 relative overflow-hidden">
-      {/* Animated background */}
+      {/* Animated background with salon theme */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/5 to-primary/10" />
+        <div className="absolute inset-0 bg-gradient-to-r from-pink-50 to-rose-50" />
         
-        {/* Animated geometric shapes */}
+        {/* Animated geometric shapes with salon-themed colors */}
         {BACKGROUND_SHAPES.map((shape, i) => (
           <motion.div
             key={i}
-            className="absolute opacity-5"
+            className="absolute opacity-10"
             style={{
               top: shape.top,
               left: shape.left,
@@ -77,9 +77,9 @@ export function WhyChooseUsSection() {
             }}
           >
             {shape.type === "square" ? (
-              <div className="w-full h-full border border-primary rounded-lg" />
+              <div className="w-full h-full border border-pink-400 rounded-lg" />
             ) : (
-              <div className="w-full h-full border border-primary rounded-full" />
+              <div className="w-full h-full border border-pink-400 rounded-full" />
             )}
           </motion.div>
         ))}
@@ -94,7 +94,7 @@ export function WhyChooseUsSection() {
           transition={{ duration: 0.6 }}
         >
           <motion.h2 
-            className="text-4xl font-bold mb-4"
+            className="text-4xl font-bold mb-4 text-rose-800"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -103,13 +103,13 @@ export function WhyChooseUsSection() {
             Why Choose Us
           </motion.h2>
           <motion.p 
-            className="text-xl text-muted-foreground max-w-2xl mx-auto"
+            className="text-xl text-rose-600 max-w-2xl mx-auto"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
-            Trusted by thousands of satisfied customers worldwide
+            Experience the finest in beauty and wellness services
           </motion.p>
         </motion.div>
         
@@ -132,7 +132,7 @@ export function WhyChooseUsSection() {
               }}
             >
               <motion.div
-                className="inline-flex items-center justify-center w-24 h-24 rounded-2xl bg-gradient-to-br from-primary/10 to-primary/5 mb-6 mx-auto border border-primary/10 group-hover:from-primary/20 group-hover:to-primary/10"
+                className="inline-flex items-center justify-center w-24 h-24 rounded-2xl bg-gradient-to-br from-pink-100 to-rose-50 mb-6 mx-auto border border-pink-200 group-hover:from-pink-200 group-hover:to-rose-100"
                 whileHover={{ 
                   rotate: [0, 10],
                   scale: 1.1,
@@ -142,12 +142,12 @@ export function WhyChooseUsSection() {
                   scale: { duration: 0.3, type: "spring", stiffness: 300 }
                 }}
               >
-                <div className="inline-flex items-center justify-center w-16 h-16 rounded-xl bg-primary/10 group-hover:bg-primary/20">
-                  <item.icon className="h-8 w-8 text-primary" />
+                <div className="inline-flex items-center justify-center w-16 h-16 rounded-xl bg-pink-100 group-hover:bg-pink-200">
+                  <item.icon className="h-8 w-8 text-pink-600" />
                 </div>
               </motion.div>
               <motion.h3 
-                className="font-semibold text-xl mb-3"
+                className="font-semibold text-xl mb-3 text-rose-800"
                 initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -156,7 +156,7 @@ export function WhyChooseUsSection() {
                 {item.title}
               </motion.h3>
               <motion.p 
-                className="text-muted-foreground"
+                className="text-rose-600"
                 initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}

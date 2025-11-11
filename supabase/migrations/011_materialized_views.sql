@@ -1,23 +1,23 @@
 -- Create materialized views for dashboard metrics to improve performance
 
--- Materialized view for ticket status distribution
-CREATE MATERIALIZED VIEW public.ticket_status_distribution AS
+-- Materialized view for booking status distribution
+CREATE MATERIALIZED VIEW public.booking_status_distribution AS
 SELECT 
   status,
   COUNT(*) as count,
-  ROUND(COUNT(*) * 100.0 / (SELECT COUNT(*) FROM public.tickets), 2) as percentage
-FROM public.tickets
+  ROUND(COUNT(*) * 100.0 / (SELECT COUNT(*) FROM public.bookings), 2) as percentage
+FROM public.bookings
 GROUP BY status
 ORDER BY count DESC;
 
--- Materialized view for daily ticket trends (replacing monthly_ticket_trends)
-CREATE MATERIALIZED VIEW public.daily_ticket_trends AS
+-- Materialized view for daily booking trends (replacing monthly_ticket_trends)
+CREATE MATERIALIZED VIEW public.daily_booking_trends AS
 SELECT 
   DATE(created_at) as date,
-  COUNT(*) as ticket_count,
+  COUNT(*) as booking_count,
   COUNT(DISTINCT user_id) as unique_customers,
   COALESCE(SUM(final_cost), 0) as total_revenue
-FROM public.tickets
+FROM public.bookings
 WHERE created_at >= NOW() - INTERVAL '90 days'
 GROUP BY DATE(created_at)
 ORDER BY date;
@@ -46,14 +46,14 @@ SELECT
   c.id,
   c.name,
   c.email,
-  COUNT(DISTINCT t.id) as total_tickets,
+  COUNT(DISTINCT b.id) as total_bookings,
   COUNT(DISTINCT o.id) as total_orders,
-  COALESCE(SUM(t.final_cost), 0) as repair_revenue,
+  COALESCE(SUM(b.final_cost), 0) as service_revenue,
   COALESCE(SUM(o.total_amount), 0) as product_revenue,
-  COALESCE(SUM(t.final_cost), 0) + COALESCE(SUM(o.total_amount), 0) as total_lifetime_value,
-  MAX(GREATEST(t.updated_at, o.updated_at)) as last_activity
+  COALESCE(SUM(b.final_cost), 0) + COALESCE(SUM(o.total_amount), 0) as total_lifetime_value,
+  MAX(GREATEST(b.updated_at, o.updated_at)) as last_activity
 FROM public.customers c
-LEFT JOIN public.tickets t ON c.user_id = t.user_id
+LEFT JOIN public.bookings b ON c.user_id = b.user_id
 LEFT JOIN public.orders o ON c.user_id = o.user_id
 GROUP BY c.id, c.name, c.email
 ORDER BY total_lifetime_value DESC;
@@ -72,8 +72,8 @@ GROUP BY category
 ORDER BY total_inventory_value DESC;
 
 -- Create indexes on materialized views for better performance
-CREATE INDEX idx_ticket_status_distribution_status ON public.ticket_status_distribution(status);
-CREATE INDEX idx_daily_ticket_trends_date ON public.daily_ticket_trends(date);
+CREATE INDEX idx_booking_status_distribution_status ON public.booking_status_distribution(status);
+CREATE INDEX idx_daily_booking_trends_date ON public.daily_booking_trends(date);
 CREATE INDEX idx_top_products_by_sales_category ON public.top_products_by_sales(category);
 CREATE INDEX idx_customer_lifetime_value_value ON public.customer_lifetime_value(total_lifetime_value);
 CREATE INDEX idx_inventory_status_category ON public.inventory_status(category);
@@ -82,8 +82,8 @@ CREATE INDEX idx_inventory_status_category ON public.inventory_status(category);
 CREATE OR REPLACE FUNCTION public.refresh_dashboard_materialized_views()
 RETURNS VOID AS $$
 BEGIN
-  REFRESH MATERIALIZED VIEW public.ticket_status_distribution;
-  REFRESH MATERIALIZED VIEW public.daily_ticket_trends;
+  REFRESH MATERIALIZED VIEW public.booking_status_distribution;
+  REFRESH MATERIALIZED VIEW public.daily_booking_trends;
   REFRESH MATERIALIZED VIEW public.top_products_by_sales;
   REFRESH MATERIALIZED VIEW public.customer_lifetime_value;
   REFRESH MATERIALIZED VIEW public.inventory_status;
@@ -91,8 +91,8 @@ END;
 $$ LANGUAGE plpgsql;
 
 -- Grant SELECT permissions on materialized views
-GRANT SELECT ON public.ticket_status_distribution TO authenticated;
-GRANT SELECT ON public.daily_ticket_trends TO authenticated;
+GRANT SELECT ON public.booking_status_distribution TO authenticated;
+GRANT SELECT ON public.daily_booking_trends TO authenticated;
 GRANT SELECT ON public.top_products_by_sales TO authenticated;
 GRANT SELECT ON public.customer_lifetime_value TO authenticated;
 GRANT SELECT ON public.inventory_status TO authenticated;

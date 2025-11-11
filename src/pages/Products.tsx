@@ -124,15 +124,15 @@ export default function Products() {
     <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-8">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold mb-2">Our Products</h1>
+          <h1 className="text-3xl font-bold mb-2">Hair Products</h1>
           <p className="text-muted-foreground mb-6">
-            Browse our collection of high-quality phone accessories and parts
+            Browse our collection of premium wigs, hair extensions, and styling products
           </p>
           
           <div className="relative max-w-md">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
-              placeholder="Search products..."
+              placeholder="Search hair products..."
               className="pl-10"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}

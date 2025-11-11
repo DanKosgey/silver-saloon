@@ -106,15 +106,15 @@ export default function Marketplace() {
     <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-8">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold mb-2">Marketplace</h1>
+          <h1 className="text-3xl font-bold mb-2">Salon Accessories</h1>
           <p className="text-muted-foreground mb-6">
-            Browse our collection of quality refurbished devices
+            Browse our collection of quality salon tools and accessories
           </p>
           
           <div className="relative max-w-md">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
-              placeholder="Search devices..."
+              placeholder="Search accessories..."
               className="pl-10"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
@@ -128,7 +128,7 @@ export default function Marketplace() {
           </div>
         ) : filteredProducts.length === 0 ? (
           <div className="text-center py-12">
-            <p className="text-muted-foreground">No devices found</p>
+            <p className="text-muted-foreground">No accessories found</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
@@ -159,7 +159,7 @@ export default function Marketplace() {
                     </span>
                   </CardDescription>
                   <CardDescription className="mb-3 line-clamp-2">
-                    Sold by: {product.seller_name}
+                    Seller: {product.seller_name}
                   </CardDescription>
                   <div className="font-bold text-lg text-primary">
                     KSh {product.price?.toLocaleString()}

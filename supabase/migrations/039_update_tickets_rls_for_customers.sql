@@ -1,12 +1,12 @@
--- Migration 039: Update tickets RLS policies to support customer relationship
--- Description: Update tickets RLS policies to properly handle the new customer_id relationship
+-- Migration 039: Update bookings RLS policies to support customer relationship
+-- Description: Update bookings RLS policies to properly handle the new customer_id relationship
 
--- Drop existing policies for tickets table that might conflict
-DROP POLICY IF EXISTS "Public can view ticket basic info" ON public.tickets;
+-- Drop existing policies for bookings table that might conflict
+DROP POLICY IF EXISTS "Public can view booking basic info" ON public.bookings;
 
--- Create policy for customer access to their own tickets
--- Customers can view tickets linked to them
-CREATE POLICY "Customers can view their own tickets" ON public.tickets
+-- Create policy for customer access to their own bookings
+-- Customers can view bookings linked to them
+CREATE POLICY "Customers can view their own bookings" ON public.bookings
 FOR SELECT USING (
   customer_id IN (
     SELECT id 
@@ -15,15 +15,15 @@ FOR SELECT USING (
   )
 );
 
--- Update the "Users can view own tickets" policy to be more explicit
-CREATE POLICY "Users can view tickets they created" ON public.tickets
+-- Update the "Users can view own bookings" policy to be more explicit
+CREATE POLICY "Users can view bookings they created" ON public.bookings
 FOR SELECT USING (
   user_id = auth.uid()
 );
 
--- Create policy for customer updates to their own tickets
--- Customers can update tickets linked to them (limited fields)
-CREATE POLICY "Customers can update their own tickets" ON public.tickets
+-- Create policy for customer updates to their own bookings
+-- Customers can update bookings linked to them (limited fields)
+CREATE POLICY "Customers can update their own bookings" ON public.bookings
 FOR UPDATE USING (
   customer_id IN (
     SELECT id 
@@ -38,8 +38,8 @@ FOR UPDATE USING (
   )
 );
 
--- Ensure admins can still view all tickets
-CREATE POLICY "Admins can view all tickets" ON public.tickets
+-- Ensure admins can still view all bookings
+CREATE POLICY "Admins can view all bookings" ON public.bookings
 FOR SELECT USING (
   EXISTS (
     SELECT 1 
@@ -49,8 +49,8 @@ FOR SELECT USING (
   )
 );
 
--- Ensure admins can create tickets
-CREATE POLICY "Admins can create tickets" ON public.tickets
+-- Ensure admins can create bookings
+CREATE POLICY "Admins can create bookings" ON public.bookings
 FOR INSERT WITH CHECK (
   EXISTS (
     SELECT 1 
@@ -60,8 +60,8 @@ FOR INSERT WITH CHECK (
   )
 );
 
--- Ensure admins can update any ticket
-CREATE POLICY "Admins can update any ticket" ON public.tickets
+-- Ensure admins can update any booking
+CREATE POLICY "Admins can update any booking" ON public.bookings
 FOR UPDATE USING (
   EXISTS (
     SELECT 1 
@@ -71,8 +71,8 @@ FOR UPDATE USING (
   )
 );
 
--- Ensure admins can delete tickets
-CREATE POLICY "Admins can delete tickets" ON public.tickets
+-- Ensure admins can delete bookings
+CREATE POLICY "Admins can delete bookings" ON public.bookings
 FOR DELETE USING (
   EXISTS (
     SELECT 1 
@@ -83,4 +83,4 @@ FOR DELETE USING (
 );
 
 -- Grant necessary permissions
-GRANT SELECT, INSERT, UPDATE, DELETE ON public.tickets TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.bookings TO authenticated;

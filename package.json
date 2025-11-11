@@ -9,6 +9,7 @@
     "start": "next start",
     "lint": "next lint",
     "analyze": "cross-env ANALYZE=true next build --webpack",
+    "scheduled-tasks": "node -r dotenv/config dist/scripts/run-scheduled-tasks.js",
     "postinstall": "node -e \"if (process.env.NODE_ENV === 'production' && process.platform !== 'win32') { console.log('Production build on non-Windows platform'); }\""
   },
   "dependencies": {

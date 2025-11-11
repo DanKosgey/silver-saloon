@@ -2,7 +2,7 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Wrench, ShoppingBag, Recycle, Smartphone, Tablet, Laptop } from "lucide-react";
+import { Scissors, ShoppingBag, Heart, Sparkles, Brush, Palette, Droplets } from "lucide-react";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useFeatureToggle } from "@/hooks/use-feature-toggle";
@@ -36,25 +36,25 @@ const ServicesSection = () => {
     setMounted(true);
   }, []);
 
-  // Filter services based on feature toggles
+  // Filter services based on feature toggles - salon-themed services
   const services = [
     enableShop && { 
       icon: ShoppingBag, 
-      title: "Quality Products", 
-      description: "Genuine parts and accessories for all major brands",
-      devices: [Smartphone, Tablet, Laptop]
+      title: "Hair Products", 
+      description: "Premium hair care products and accessories for all hair types",
+      devices: [Droplets, Brush, Palette]
     },
     enableTracking && { 
-      icon: Wrench, 
-      title: "Repair Services", 
-      description: "Expert repairs for phones, tablets, and laptops",
-      devices: [Smartphone, Tablet, Laptop]
+      icon: Scissors, 
+      title: "Hair Services", 
+      description: "Expert haircuts, styling, and coloring services",
+      devices: [Scissors, Brush, Sparkles]
     },
     enableSecondHandProducts && { 
-      icon: Recycle, 
-      title: "Trade-In Program", 
-      description: "Buy and sell second-hand devices in our marketplace",
-      devices: [Smartphone, Tablet, Laptop]
+      icon: Heart, 
+      title: "Beauty Treatments", 
+      description: "Facials, manicures, and other beauty services in our salon",
+      devices: [Sparkles, Heart, Palette]
     }
   ].filter(Boolean) as { icon: any; title: string; description: string; devices: any[] }[];
 
@@ -91,15 +91,15 @@ const ServicesSection = () => {
 
   return (
     <section className="py-20 relative overflow-hidden">
-      {/* Animated background */}
+      {/* Animated background with salon theme */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-background to-primary/5" />
+        <div className="absolute inset-0 bg-gradient-to-br from-pink-50 to-purple-50" />
         
-        {/* Floating elements */}
+        {/* Floating elements with salon-themed colors */}
         {FLOATING_ELEMENTS.map((element, i) => (
           <motion.div
             key={i}
-            className="absolute rounded-full bg-primary/5"
+            className="absolute rounded-full bg-pink-200/30"
             style={{
               top: element.top,
               left: element.left,
@@ -110,6 +110,7 @@ const ServicesSection = () => {
               y: [0, i % 2 === 0 ? -20 : 20, 0],
               x: [0, i % 2 === 0 ? 20 : -20, 0],
               scale: [1, i % 3 === 0 ? 1.4 : 0.7, 1],
+              rotate: [0, 360],
             }}
             transition={{
               duration: 15 + i,
@@ -129,22 +130,22 @@ const ServicesSection = () => {
           transition={{ duration: 0.6 }}
         >
           <motion.h2 
-            className="text-4xl font-bold mb-4"
+            className="text-4xl font-bold mb-4 text-rose-800"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            Our Services
+            Quick Links
           </motion.h2>
           <motion.p 
-            className="text-xl text-muted-foreground max-w-2xl mx-auto"
+            className="text-xl text-rose-600 max-w-2xl mx-auto"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
-            Comprehensive solutions for all your device needs
+            Navigate to key sections
           </motion.p>
         </motion.div>
         
@@ -166,7 +167,7 @@ const ServicesSection = () => {
               }}
               className="h-full"
             >
-              <Card className="h-full border-0 shadow-xl hover:shadow-2xl transition-all duration-300 bg-gradient-to-br from-background to-primary/5 backdrop-blur-sm border border-primary/10">
+              <Card className="h-full border-0 shadow-xl hover:shadow-2xl transition-all duration-300 bg-gradient-to-br from-white to-pink-50 backdrop-blur-sm border border-pink-100">
                 <CardHeader className="text-center">
                   <motion.div 
                     className="mx-auto mb-6"
@@ -180,12 +181,12 @@ const ServicesSection = () => {
                       duration: 0.5
                     }}
                   >
-                    <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-primary/10">
-                      <service.icon className="h-10 w-10 text-primary" />
+                    <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-pink-100">
+                      <service.icon className="h-10 w-10 text-pink-600" />
                     </div>
                   </motion.div>
-                  <CardTitle className="text-2xl mb-3">{service.title}</CardTitle>
-                  <CardDescription className="text-base mt-2">
+                  <CardTitle className="text-2xl mb-3 text-rose-800">{service.title}</CardTitle>
+                  <CardDescription className="text-base mt-2 text-rose-600">
                     {service.description}
                   </CardDescription>
                 </CardHeader>
@@ -197,7 +198,7 @@ const ServicesSection = () => {
                         whileHover={{ scale: 1.2, rotate: 10 }}
                         transition={{ type: "spring", stiffness: 400 }}
                       >
-                        <DeviceIcon className="h-6 w-6 text-primary/70" />
+                        <DeviceIcon className="h-6 w-6 text-pink-500" />
                       </motion.div>
                     ))}
                   </div>
@@ -205,7 +206,7 @@ const ServicesSection = () => {
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                   >
-                    <Button variant="outline" className="border-primary text-primary hover:bg-primary/10">
+                    <Button variant="outline" className="border-pink-500 text-pink-600 hover:bg-pink-50">
                       Learn More
                     </Button>
                   </motion.div>

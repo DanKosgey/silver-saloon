@@ -15,13 +15,13 @@ export interface BusinessConfig {
 
 // Default configuration values
 const DEFAULT_CONFIG: BusinessConfig = {
-  businessName: "Jay's Shop",
-  businessEmail: "info@devicecaretaker.com",
-  businessPhone: "+254700123456",
-  businessAddress: "123 Tech Street, Nairobi, Kenya",
-  businessWebsite: "https://devicecaretaker.com",
-  businessDescription: "Professional phone repair services and quality products.",
-  copyrightText: "2024 Jay's Shop. All rights reserved.",
+  businessName: "Salon Belle",
+  businessEmail: "info@salonbelle.com",
+  businessPhone: "(555) 123-4567",
+  businessAddress: "123 Beauty Street, Salon City",
+  businessWebsite: "https://salonbelle.com",
+  businessDescription: "Transform your look with our premium salon services and quality hair products.",
+  copyrightText: "2024 Salon Belle. All rights reserved.",
   primaryColor: "#3b82f6",
   secondaryColor: "#8b5cf6"
 }

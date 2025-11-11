@@ -2,7 +2,7 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { Smartphone, Star, ShoppingCart, Zap, Award } from "lucide-react"
+import { Package, Star, ShoppingCart, Zap, Award, Scissors } from "lucide-react"
 import Image from "next/image"
 import { useCartStore } from "@/stores/cart-store"
 import { useToast } from "@/hooks/use-toast"
@@ -73,7 +73,7 @@ export function FeaturedProductCard({ product }: { product: Product }) {
             />
           ) : (
             <div className="bg-primary/10 rounded-full p-4">
-              <Smartphone className="h-16 w-16 text-primary" />
+              <Scissors className="h-16 w-16 text-primary" />
             </div>
           )}
           

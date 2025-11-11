@@ -6,22 +6,22 @@ import { Button } from "@/components/ui/button";
 import { Home, ShoppingCart, Recycle, FileSearch, Wrench, Shield, Clock, Star } from "lucide-react";
 import { motion } from "framer-motion";
 
-const quickLinks = [
-  { name: "Shop Products", href: "/products", icon: ShoppingCart },
+const navigationItems = [
+  { name: "Hair Products", href: "/products", icon: ShoppingCart },
   { name: "Marketplace", href: "/marketplace", icon: Recycle },
-  { name: "Track Repair", href: "/track", icon: FileSearch },
+  { name: "Book Appointment", href: "/track", icon: FileSearch },
 ];
 
 const services = [
-  { name: "Repair Services", icon: Wrench, description: "Expert repairs for all devices" },
-  { name: "Quality Products", icon: ShoppingCart, description: "Genuine parts and accessories" },
-  { name: "Trade-In Program", icon: Recycle, description: "Buy and sell second-hand devices" },
+  { name: "Hair Services", icon: Wrench, description: "Expert haircuts, styling, and coloring" },
+  { name: "Beauty Products", icon: ShoppingCart, description: "Premium hair care and beauty products" },
+  { name: "Beauty Treatments", icon: Recycle, description: "Facials, manicures, and spa services" },
 ];
 
 const whyChooseUs = [
-  { name: "Fast Turnaround", icon: Clock, description: "Most repairs within 24-48 hours" },
-  { name: "Expert Technicians", icon: Star, description: "Certified professionals" },
-  { name: "Quality Guarantee", icon: Shield, description: "All repairs backed by guarantee" },
+  { name: "Fast Turnaround", icon: Clock, description: "Most services completed on time" },
+  { name: "Expert Stylists", icon: Star, description: "Certified professionals with years of experience" },
+  { name: "Quality Guarantee", icon: Shield, description: "All services backed by satisfaction guarantee" },
 ];
 
 export function HomePageSidebar() {
@@ -39,7 +39,7 @@ export function HomePageSidebar() {
             <CardDescription>Navigate to key sections</CardDescription>
           </CardHeader>
           <CardContent className="space-y-2">
-            {quickLinks.map((link, index) => (
+            {navigationItems.map((link, index) => (
               <motion.div
                 key={link.name}
                 initial={{ opacity: 0, x: -10 }}

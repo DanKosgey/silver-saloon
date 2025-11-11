@@ -8,9 +8,9 @@ import { motion } from "framer-motion";
 
 const navItems = [
   { name: "Home", href: "/", icon: Home },
-  { name: "Shop", href: "/products", icon: ShoppingCart },
+  { name: "Products", href: "/products", icon: ShoppingCart },
   { name: "Market", href: "/marketplace", icon: Recycle },
-  { name: "Track", href: "/track", icon: FileSearch },
+  { name: "Book", href: "/track", icon: FileSearch },
 ];
 
 export function MobileBottomNav() {

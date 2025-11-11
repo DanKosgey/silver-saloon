@@ -1,131 +1,183 @@
-# Phone Repair Shop Management System
+# Supabase CLI
 
-A comprehensive management system for phone repair shops with customer management, ticket tracking, inventory management, and admin dashboard.
+[![Coverage Status](https://coveralls.io/repos/github/supabase/cli/badge.svg?branch=main)](https://coveralls.io/github/supabase/cli?branch=main) [![Bitbucket Pipelines](https://img.shields.io/bitbucket/pipelines/supabase-cli/setup-cli/master?style=flat-square&label=Bitbucket%20Canary)](https://bitbucket.org/supabase-cli/setup-cli/pipelines) [![Gitlab Pipeline Status](https://img.shields.io/gitlab/pipeline-status/sweatybridge%2Fsetup-cli?label=Gitlab%20Canary)
+](https://gitlab.com/sweatybridge/setup-cli/-/pipelines)
 
-## Features
+[Supabase](https://supabase.io) is an open source Firebase alternative. We're building the features of Firebase using enterprise-grade open source tools.
 
-- **Customer Management**: Track customer information and repair history
-- **Ticket Tracking**: Manage repair tickets from creation to completion
-- **Inventory Management**: Keep track of parts and products
-- **Admin Dashboard**: Comprehensive admin interface for managing all aspects
-- **Public Website**: Customer-facing pages for services and contact
+This repository contains all the functionality for Supabase CLI.
 
-## Quick Start
+- [x] Running Supabase locally
+- [x] Managing database migrations
+- [x] Creating and deploying Supabase Functions
+- [x] Generating types directly from your database schema
+- [x] Making authenticated HTTP requests to [Management API](https://supabase.com/docs/reference/api/introduction)
 
-1. Install dependencies:
+## Getting started
+
+### Install the CLI
+
+Available via [NPM](https://www.npmjs.com) as dev dependency. To install:
+
 ```bash
-npm install
+npm i supabase --save-dev
 ```
 
-2. Apply database migrations:
+To install the beta release channel:
+
 ```bash
-npm run migrate:local
+npm i supabase@beta --save-dev
 ```
 
-3. Access the application at `http://localhost:9003`
+When installing with yarn 4, you need to disable experimental fetch with the following nodejs config.
 
-## Docker Deployment
+```
+NODE_OPTIONS=--no-experimental-fetch yarn add supabase
+```
 
-This application can be easily deployed using Docker. Follow these steps:
+> **Note**
+For Bun versions below v1.0.17, you must add `supabase` as a [trusted dependency](https://bun.sh/guides/install/trusted) before running `bun add -D supabase`.
 
-1. Create a `.env.local` file with your environment variables:
+<details>
+  <summary><b>macOS</b></summary>
+
+  Available via [Homebrew](https://brew.sh). To install:
+
+  ```sh
+  brew install supabase/tap/supabase
+  ```
+
+  To install the beta release channel:
+  
+  ```sh
+  brew install supabase/tap/supabase-beta
+  brew link --overwrite supabase-beta
+  ```
+  
+  To upgrade:
+
+  ```sh
+  brew upgrade supabase
+  ```
+</details>
+
+<details>
+  <summary><b>Windows</b></summary>
+
+  Available via [Scoop](https://scoop.sh). To install:
+
+  ```powershell
+  scoop bucket add supabase https://github.com/supabase/scoop-bucket.git
+  scoop install supabase
+  ```
+
+  To upgrade:
+
+  ```powershell
+  scoop update supabase
+  ```
+</details>
+
+<details>
+  <summary><b>Linux</b></summary>
+
+  Available via [Homebrew](https://brew.sh) and Linux packages.
+
+  #### via Homebrew
+
+  To install:
+
+  ```sh
+  brew install supabase/tap/supabase
+  ```
+
+  To upgrade:
+
+  ```sh
+  brew upgrade supabase
+  ```
+
+  #### via Linux packages
+
+  Linux packages are provided in [Releases](https://github.com/supabase/cli/releases). To install, download the `.apk`/`.deb`/`.rpm`/`.pkg.tar.zst` file depending on your package manager and run the respective commands.
+
+  ```sh
+  sudo apk add --allow-untrusted <...>.apk
+  ```
+
+  ```sh
+  sudo dpkg -i <...>.deb
+  ```
+
+  ```sh
+  sudo rpm -i <...>.rpm
+  ```
+
+  ```sh
+  sudo pacman -U <...>.pkg.tar.zst
+  ```
+</details>
+
+<details>
+  <summary><b>Other Platforms</b></summary>
+
+  You can also install the CLI via [go modules](https://go.dev/ref/mod#go-install) without the help of package managers.
+
+  ```sh
+  go install github.com/supabase/cli@latest
+  ```
+
+  Add a symlink to the binary in `$PATH` for easier access:
+
+  ```sh
+  ln -s "$(go env GOPATH)/bin/cli" /usr/bin/supabase
+  ```
+
+  This works on other non-standard Linux distros.
+</details>
+
+<details>
+  <summary><b>Community Maintained Packages</b></summary>
+
+  Available via [pkgx](https://pkgx.sh/). Package script [here](https://github.com/pkgxdev/pantry/blob/main/projects/supabase.com/cli/package.yml).
+  To install in your working directory:
+
+  ```bash
+  pkgx install supabase
+  ```
+
+  Available via [Nixpkgs](https://nixos.org/). Package script [here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/supabase-cli/default.nix).
+</details>
+
+### Run the CLI
+
 ```bash
-cp .env.example .env.local
-# Edit .env.local with your actual values
+supabase bootstrap
 ```
 
-2. Build and run with Docker Compose:
+Or using npx:
+
 ```bash
-docker-compose up --build
+npx supabase bootstrap
 ```
 
-3. Access the application at `http://localhost:3000`
+The bootstrap command will guide you through the process of setting up a Supabase project using one of the [starter](https://github.com/supabase-community/supabase-samples/blob/main/samples.json) templates.
 
-### Docker Configuration
+## Docs
 
-- **Dockerfile**: Multi-stage build for optimized production deployment
-- **docker-compose.yml**: Service configuration including the app and database
-- **.dockerignore**: Excludes unnecessary files from Docker build context
+Command & config reference can be found [here](https://supabase.com/docs/reference/cli/about).
 
-### Environment Variables
+## Breaking changes
 
-The application requires the following environment variables:
-- `NEXT_PUBLIC_SUPABASE_URL`: Your Supabase project URL
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY`: Your Supabase anonymous key
+We follow semantic versioning for changes that directly impact CLI commands, flags, and configurations.
 
-## Authentication System
+However, due to dependencies on other service images, we cannot guarantee that schema migrations, seed.sql, and generated types will always work for the same CLI major version. If you need such guarantees, we encourage you to pin a specific version of CLI in package.json.
 
-The application implements a secure authentication system with the following features:
+## Developing
 
-### Admin Authentication
+To run from source:
 
-- **Secure Login**: Dedicated admin login page with email/password authentication
-- **Role-Based Access Control**: Only users with 'admin' role can access the admin dashboard
-- **Session Management**: Automatic session handling with secure token storage
-- **Password Reset**: Secure password reset functionality
-- **Logout**: Proper session termination
-
-### Implementation Details
-
-- **Simplified One-Way Flow**: Authentication follows a clear one-way procedure - sign in → verify role → proceed to dashboard
-- **Improved Session Persistence**: Fixed issues with authentication state persistence that caused reloading problems
-- **Context Provider**: Centralized authentication state management with optimized role fetching
-- **Protected Components**: Components that conditionally render based on authentication status
-- **Secure Storage**: Proper handling of authentication tokens using Supabase's secure storage
-- **Error Handling**: Comprehensive error handling for authentication failures
-
-### Available Authentication Pages
-
-1. **Login**: `/login` - Admin login page
-2. **Password Reset**: `/reset-password` - Request password reset
-3. **Update Password**: `/update-password` - Update password after reset
-4. **Admin Test**: `/admin-test` - Test authentication flow
-5. **Auth Status**: `/auth-status` - Check current authentication status
-
-### Protected Routes
-
-All routes under `/admin/*` are protected and require admin authentication.
-
-### Authentication Flow
-
-1. User navigates to `/login`
-2. User enters credentials and submits
-3. On successful authentication, user is redirected to `/admin`
-4. Admin layout verifies user role and displays dashboard
-5. User can sign out at any time, which redirects to login page
-
-This one-way flow ensures consistent authentication behavior without unnecessary redirects or reloading issues.
-
-### Authentication Persistence Fixes
-
-We've implemented several fixes to resolve authentication state persistence issues:
-
-1. **Simplified Role Fetching**: Removed complex retry logic that caused delays
-2. **Improved Session Cleanup**: Ensured all auth data is properly cleared on sign out
-3. **Disabled Auto-Refresh in Middleware**: Prevented session refresh loops that caused reloading
-4. **Added Timeout Handling**: Prevented infinite loading states
-5. **Streamlined Redirect Logic**: Simplified the authentication flow to prevent loops
-
-## Project Structure
-
+```sh
+# Go >= 1.22
+go run . help
 ```
-src/
-├── ai/                 # AI chatbot functionality
-│   ├── flows/          # AI flow definitions
-│   └── genkit.ts       # Genkit configuration
-├── app/                # Next.js app router pages
-│   ├── (main)/         # Public customer pages
-│   ├── admin/          # Admin dashboard pages
-│   ├── api/            # API routes
-│   └── product/[slug]/ # Dynamic product pages
-├── components/         # Reusable UI components
-├── contexts/           # React context providers (including auth)
-├── hooks/              # Custom React hooks
-├── lib/                # Utility functions and types
-├── server/             # Server-side utilities
-└── ...
-```
-
-## API Endpoints
-
-### Customer APIs

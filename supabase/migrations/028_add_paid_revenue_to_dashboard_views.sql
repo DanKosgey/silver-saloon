@@ -1,15 +1,15 @@
 -- Migration 028: Add paid-only revenue metrics to dashboard views
--- Description: Add paid_repair_revenue field to admin_dashboard_metrics view for analytics
+-- Description: Add paid_service_revenue field to admin_dashboard_metrics view for analytics
 
 -- Update the admin_dashboard_metrics view to include paid-only revenue calculations
 CREATE OR REPLACE VIEW public.admin_dashboard_metrics AS
 SELECT 
-  -- Ticket metrics
-  (SELECT COUNT(*) FROM public.tickets WHERE status = 'received') as tickets_received,
-  (SELECT COUNT(*) FROM public.tickets WHERE status = 'diagnosing') as tickets_diagnosing,
-  (SELECT COUNT(*) FROM public.tickets WHERE status = 'repairing') as tickets_repairing,
-  (SELECT COUNT(*) FROM public.tickets WHERE status = 'ready') as tickets_ready,
-  (SELECT COUNT(*) FROM public.tickets WHERE status = 'completed') as tickets_completed,
+  -- Booking metrics
+  (SELECT COUNT(*) FROM public.bookings WHERE status = 'booked') as bookings_booked,
+  (SELECT COUNT(*) FROM public.bookings WHERE status = 'confirmed') as bookings_confirmed,
+  (SELECT COUNT(*) FROM public.bookings WHERE status = 'in_progress') as bookings_in_progress,
+  (SELECT COUNT(*) FROM public.bookings WHERE status = 'ready') as bookings_ready,
+  (SELECT COUNT(*) FROM public.bookings WHERE status = 'completed') as bookings_completed,
   
   -- Order metrics
   (SELECT COUNT(*) FROM public.orders WHERE status = 'pending') as orders_pending,
@@ -24,12 +24,12 @@ SELECT
   (SELECT COUNT(*) FROM public.customers) as total_customers,
   (SELECT COUNT(*) FROM public.profiles WHERE role = 'admin') as total_admins,
   
-  -- Financial metrics - ORIGINAL (all completed tickets)
-  (SELECT COALESCE(SUM(final_cost), 0) FROM public.tickets WHERE status = 'completed') as total_repair_revenue,
+  -- Financial metrics - ORIGINAL (all completed bookings)
+  (SELECT COALESCE(SUM(final_cost), 0) FROM public.bookings WHERE status = 'completed') as total_service_revenue,
   (SELECT COALESCE(SUM(total_amount), 0) FROM public.orders WHERE status = 'delivered') as total_product_revenue,
   
-  -- Financial metrics - NEW (only paid tickets and orders)
-  (SELECT COALESCE(SUM(final_cost), 0) FROM public.tickets WHERE status = 'completed' AND payment_status = 'paid') as paid_repair_revenue,
+  -- Financial metrics - NEW (only paid bookings and orders)
+  (SELECT COALESCE(SUM(final_cost), 0) FROM public.bookings WHERE status = 'completed' AND payment_status = 'paid') as paid_service_revenue,
   (SELECT COALESCE(SUM(total_amount), 0) FROM public.orders WHERE status = 'delivered') as paid_product_revenue;
 
 -- Grant SELECT permissions on the updated view

@@ -56,10 +56,10 @@ export function EnhancedBackground() {
 
   return (
     <div className="fixed inset-0 overflow-hidden -z-10">
-      {/* Animated gradient background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-primary/20" />
+      {/* Animated gradient background with salon theme */}
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/15 via-background to-accent/10" />
       
-      {/* Floating particles - reduced count and optimized */}
+      {/* Floating salon-themed particles - reduced count and optimized */}
       {particleElements.map((i) => (
         <motion.div
           key={i}
@@ -86,7 +86,7 @@ export function EnhancedBackground() {
         />
       ))}
       
-      {/* Pulsing circles - reduced count */}
+      {/* Pulsing salon-themed circles - reduced count */}
       {circleElements.map((i) => (
         <motion.div
           key={`circle-${i}`}

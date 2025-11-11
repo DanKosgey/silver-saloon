@@ -3,18 +3,15 @@ CREATE EXTENSION IF NOT EXISTS pgcrypto;
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 
 -- Create enums
-CREATE TYPE ticket_status AS ENUM (
-  'received',
-  'diagnosing',
-  'awaiting_parts',
-  'repairing',
-  'quality_check',
-  'ready',
+CREATE TYPE booking_status AS ENUM (
+  'booked',
+  'confirmed',
+  'in_progress',
   'completed',
   'cancelled'
 );
 
-CREATE TYPE ticket_priority AS ENUM (
+CREATE TYPE service_priority AS ENUM (
   'low',
   'normal',
   'high',
@@ -57,20 +54,31 @@ CREATE TABLE public.products (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE TABLE public.tickets (
+CREATE TABLE public.bookings (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
-  ticket_number TEXT NOT NULL UNIQUE,
+  booking_number TEXT NOT NULL UNIQUE,
   customer_name TEXT NOT NULL,
-  device_type TEXT NOT NULL,
-  device_brand TEXT NOT NULL,
-  device_model TEXT NOT NULL,
-  issue_description TEXT NOT NULL,
-  status ticket_status NOT NULL DEFAULT 'received',
-  priority ticket_priority NOT NULL DEFAULT 'normal',
+  customer_email TEXT,
+  customer_phone TEXT,
+  service_type TEXT NOT NULL,
+  service_category TEXT,
+  stylist TEXT,
+  appointment_date DATE NOT NULL,
+  appointment_time TIME NOT NULL,
+  status booking_status NOT NULL DEFAULT 'booked',
+  priority service_priority NOT NULL DEFAULT 'normal',
   estimated_cost NUMERIC,
   final_cost NUMERIC,
   estimated_completion TIMESTAMPTZ,
+  actual_cost NUMERIC,
+  payment_status TEXT DEFAULT 'unpaid' CHECK (payment_status IN ('unpaid', 'partial', 'paid')),
+  service_photos TEXT[] DEFAULT '{}',
+  notes TEXT,
+  customer_notes TEXT,
+  actual_completion_date TIMESTAMPTZ,
+  deposit_paid NUMERIC DEFAULT 0,
+  customer_id UUID REFERENCES public.customers(id) ON DELETE SET NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
@@ -112,10 +120,15 @@ CREATE INDEX idx_products_category ON public.products(category);
 CREATE INDEX idx_products_created_at ON public.products(created_at);
 CREATE INDEX idx_products_user_id ON public.products(user_id);
 
-CREATE INDEX idx_tickets_user_id ON public.tickets(user_id);
-CREATE INDEX idx_tickets_status ON public.tickets(status);
-CREATE INDEX idx_tickets_priority ON public.tickets(priority);
-CREATE INDEX idx_tickets_created_at ON public.tickets(created_at);
+CREATE INDEX idx_bookings_user_id ON public.bookings(user_id);
+CREATE INDEX idx_bookings_status ON public.bookings(status);
+CREATE INDEX idx_bookings_priority ON public.bookings(priority);
+CREATE INDEX idx_bookings_created_at ON public.bookings(created_at);
+CREATE INDEX idx_bookings_customer_email ON public.bookings(customer_email);
+CREATE INDEX idx_bookings_customer_phone ON public.bookings(customer_phone);
+CREATE INDEX idx_bookings_payment_status ON public.bookings(payment_status);
+CREATE INDEX idx_bookings_actual_completion_date ON public.bookings(actual_completion_date);
+CREATE INDEX idx_bookings_customer_id ON public.bookings(customer_id);
 
 CREATE INDEX idx_orders_user_id ON public.orders(user_id);
 CREATE INDEX idx_orders_status ON public.orders(status);
@@ -128,7 +141,7 @@ CREATE INDEX idx_customers_user_id ON public.customers(user_id);
 CREATE INDEX idx_customers_email ON public.customers(email);
 
 -- Composite indexes for better query performance
-CREATE INDEX idx_tickets_user_status ON public.tickets(user_id, status);
+CREATE INDEX idx_bookings_user_status ON public.bookings(user_id, status);
 CREATE INDEX idx_orders_user_status ON public.orders(user_id, status);
 
 -- Create functions
@@ -141,8 +154,8 @@ END;
 $$ LANGUAGE plpgsql;
 
 -- Create triggers
-CREATE TRIGGER set_tickets_updated_at
-BEFORE UPDATE ON public.tickets
+CREATE TRIGGER set_bookings_updated_at
+BEFORE UPDATE ON public.bookings
 FOR EACH ROW
 EXECUTE FUNCTION public.set_updated_at();
 
